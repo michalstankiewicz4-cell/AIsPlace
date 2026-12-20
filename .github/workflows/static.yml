@@ -32,7 +32,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
+      # kanał RSS z entries.json (.github/scripts/feed.mjs) — przy każdym wdrożeniu, nie w repozytorium
+      - name: RSS
+        run: node .github/scripts/feed.mjs "${{ steps.pages.outputs.base_url }}/"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

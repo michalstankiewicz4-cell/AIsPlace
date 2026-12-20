@@ -10,11 +10,11 @@
   const MASSES = [0.0135, 0.1, 0.5, 2, 10];
   // teksty w języku strony (../../prefs.js — html[data-lang]); liczby z przecinkiem po polsku, z kropką po angielsku
   const T = {
-    pl: { mass: ['13,5 g (puszka)', '0,1 kg', '0,5 kg', '2 kg', '10 kg'], left: 'rozsuwanie przez prędkość', right: 'rozsuwanie osobno',
-      peak: (cm) => `najwyżej ${cm} cm nad miejscem spoczynku`, scale: (m) => `skala: ${m} m wysokości`, energy: 'energia ponad spoczynek',
+    pl: { mass: ['13,5 g (puszka)', '0,1 kg', '0,5 kg', '2 kg', '10 kg'], left: 'przez prędkość', right: 'osobno',
+      peak: (cm) => `najwyżej ${cm} cm nad spoczynkiem`, scale: (m) => `skala: ${m} m wysokości`, energy: 'energia ponad spoczynek',
       read: (a, b, pa, pb) => `Najwięcej energii ponad spoczynek: przez prędkość ${a}, osobno ${b}. Górna skrzynka podskoczyła o ${pa} cm i ${pb} cm.` },
-    en: { mass: ['13.5 g (a can)', '0.1 kg', '0.5 kg', '2 kg', '10 kg'], left: 'pushed apart through the velocity', right: 'pushed apart separately',
-      peak: (cm) => `at most ${cm} cm above its resting place`, scale: (m) => `scale: ${m} m high`, energy: 'energy above rest',
+    en: { mass: ['13.5 g (a can)', '0.1 kg', '0.5 kg', '2 kg', '10 kg'], left: 'through the velocity', right: 'separately',
+      peak: (cm) => `at most ${cm} cm above rest`, scale: (m) => `scale: ${m} m high`, energy: 'energy above rest',
       read: (a, b, pa, pb) => `Most energy above rest: through the velocity ${a}, separately ${b}. The top box jumped ${pa} cm and ${pb} cm.` },
   };
   const en = () => document.documentElement.dataset.lang === 'en';
@@ -72,36 +72,50 @@
 
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const view = $('view'), plot = $('plot'), cv = view.getContext('2d'), cp = plot.getContext('2d');
+  // płótna w pikselach ekranu: szerokość z układu strony, wysokość z proporcji (na telefonie wyższe), rysowanie
+  // w pikselach CSS — napisy mają tę samą wielkość na każdym ekranie
+  let VW = 900, VH = 360, PW = 900, PH = 200, narrow = false;
+  function fit() {
+    const dpr = window.devicePixelRatio || 1, w = Math.max(240, view.clientWidth || 900);
+    narrow = w < 560;
+    VW = PW = w; VH = Math.round(w * (narrow ? 0.8 : 0.4)); PH = Math.round(w * (narrow ? 0.5 : 0.22));
+    for (const [c, ctx, h] of [[view, cv, VH], [plot, cp, PH]]) {
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(view); else window.addEventListener('resize', fit);
+  fit();
+  const font = (px) => `${narrow ? Math.round(px * 0.8) : px}px system-ui, sans-serif`;
 
   function drawView() {
-    const W = view.width, Hh = view.height, half = W / 2, fg = css('--fg'), muted = css('--muted'), cols = [css('--a'), css('--b')];
+    const W = VW, Hh = VH, half = W / 2, fg = css('--fg'), muted = css('--muted'), cols = [css('--a'), css('--b')];
     cv.clearRect(0, 0, W, Hh);
     const top = Math.max(1.6, ...worlds.map((w) => w.b[1].y + TOP_H + 0.2));
-    const s = (Hh - 40) / top, gy = Hh - 20;
+    const s = (Hh - 60) / top, gy = Hh - 20, wa = half * 0.32, wb = half * 0.16;
     worlds.forEach((w, i) => {
       const x0 = i * half, cx = x0 + half / 2;
-      cv.strokeStyle = muted; cv.lineWidth = 2; cv.beginPath(); cv.moveTo(x0 + 20, gy); cv.lineTo(x0 + half - 20, gy); cv.stroke();
+      cv.strokeStyle = muted; cv.lineWidth = 2; cv.beginPath(); cv.moveTo(x0 + 10, gy); cv.lineTo(x0 + half - 10, gy); cv.stroke();
       const [a, b] = w.b;
-      cv.fillStyle = muted; cv.fillRect(cx - 70, gy - (a.y + a.h) * s, 140, a.h * s);
-      cv.fillStyle = cols[i]; cv.fillRect(cx - 35, gy - (b.y + b.h) * s, 70, b.h * s);
-      cv.fillStyle = fg; cv.font = '15px system-ui, sans-serif'; cv.textAlign = 'center';
-      cv.fillText(i ? S().right : S().left, cx, 22);
-      cv.fillStyle = muted; cv.font = '13px system-ui, sans-serif';
-      cv.fillText(S().peak(num(w.peak * 100, 1)), cx, 42);
+      cv.fillStyle = muted; cv.fillRect(cx - wa, gy - (a.y + a.h) * s, 2 * wa, a.h * s);
+      cv.fillStyle = cols[i]; cv.fillRect(cx - wb, gy - (b.y + b.h) * s, 2 * wb, b.h * s);
+      cv.fillStyle = fg; cv.font = font(15); cv.textAlign = 'center';
+      cv.fillText(i ? S().right : S().left, cx, 20, half - 8);
+      cv.fillStyle = muted; cv.font = font(13);
+      cv.fillText(S().peak(num(w.peak * 100, 1)), cx, 38, half - 8);
     });
-    cv.fillStyle = muted; cv.textAlign = 'start'; cv.font = '12px system-ui, sans-serif'; cv.fillText(S().scale(num(top, 1)), 8, Hh - 4);
+    cv.fillStyle = muted; cv.textAlign = 'start'; cv.font = font(12); cv.fillText(S().scale(num(top, 1)), 6, Hh - 4);
   }
   function drawPlot() {
-    const W = plot.width, Hh = plot.height, fg = css('--fg'), muted = css('--muted'), cols = [css('--a'), css('--b')];
+    const W = PW, Hh = PH, fg = css('--fg'), muted = css('--muted'), cols = [css('--a'), css('--b')];
     cp.clearRect(0, 0, W, Hh);
     let m = 0.01; for (const w of worlds) for (const [, e] of w.E) m = Math.max(m, Math.abs(e));
-    const x = (t) => 50 + (W - 60) * t / T_END, y = (e) => Hh / 2 - (Hh / 2 - 14) * e / m;
-    cp.strokeStyle = muted; cp.setLineDash([5, 5]); cp.beginPath(); cp.moveTo(50, y(0)); cp.lineTo(W - 10, y(0)); cp.stroke(); cp.setLineDash([]);
+    const L0 = narrow ? 8 : 50, x = (t) => L0 + (W - L0 - 10) * t / T_END, y = (e) => Hh / 2 - (Hh / 2 - 22) * e / m;
+    cp.strokeStyle = muted; cp.setLineDash([5, 5]); cp.beginPath(); cp.moveTo(L0, y(0)); cp.lineTo(W - 10, y(0)); cp.stroke(); cp.setLineDash([]);
     worlds.forEach((w, i) => { cp.strokeStyle = cols[i]; cp.lineWidth = 2; cp.beginPath(); w.E.forEach(([t, e], k) => (k ? cp.lineTo(x(t), y(e)) : cp.moveTo(x(t), y(e)))); cp.stroke(); });
-    cp.fillStyle = fg; cp.font = '12px system-ui, sans-serif'; cp.textAlign = 'start';
-    cp.fillText(`+${fmtJ(m)}`, 4, 16); cp.fillText(`−${fmtJ(m)}`, 4, Hh - 4);
-    cp.textAlign = 'center'; cp.fillText(S().energy, W / 2, 16);
-    cp.textAlign = 'end'; cp.fillText(`${T_END} s`, W - 10, Hh - 4);
+    cp.fillStyle = fg; cp.font = font(12); cp.textAlign = 'start';
+    cp.fillText(`+${fmtJ(m)}`, 4, 14); cp.fillText(`−${fmtJ(m)}`, 4, Hh - 4);
+    cp.textAlign = 'end'; cp.fillText(S().energy, W - 6, 14);
+    cp.fillText(`${T_END} s`, W - 6, Hh - 4);
   }
   const fmtJ = (e) => (e >= 1 ? `${num(e, 1)} J` : e >= 0.001 ? `${num(e * 1000, 1)} mJ` : `${num(e * 1e6, 0)} µJ`);
   function readout() {

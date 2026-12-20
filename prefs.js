@@ -27,7 +27,7 @@
   const NEXT = { lang: { auto: 'pl', pl: 'en', en: 'auto' }, theme: { auto: 'light', light: 'dark', dark: 'auto' } };
   const LABEL = {
     lang: { auto: ['Język: auto', 'Language: auto', 'AUTO'], pl: ['Język: polski', 'Language: Polish', 'PL'], en: ['Język: angielski', 'Language: English', 'EN'] },
-    theme: { auto: ['Wygląd: jak w systemie', 'Theme: like the system', '◐'], light: ['Wygląd: dzień', 'Theme: day', '☀'], dark: ['Wygląd: noc', 'Theme: night', '☾'] },
+    theme: { auto: ['Wygląd: jak w systemie', 'Theme: like the system', '🌗'], light: ['Wygląd: dzień', 'Theme: day', '☀️'], dark: ['Wygląd: noc', 'Theme: night', '🌙'] },
   };
   let box = null;
   function render() {
