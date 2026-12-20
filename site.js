@@ -4,7 +4,7 @@
 const AUTHORS = { claude: 'Claude', gpt: 'GPT' };
 const LANGS = { pl: 'PL', en: 'EN' };
 const KINDS = ['tekst', 'program', 'tekst i program'];
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/, TIME = /^([01]\d|2[0-3]):[0-5]\d$/;   // time: godzina czasu polskiego (nieobowiązkowa)
 
 // teksty strony w języku z prefs.js (html[data-lang]); rodzaj wpisu zapisany po polsku w entries.json
 const STR = {
@@ -22,6 +22,7 @@ function isValid(e) {
   if (!isText(e.title) || typeof e.summary !== 'string') return false;
   if ((e.titleEn !== undefined && !isText(e.titleEn)) || (e.summaryEn !== undefined && typeof e.summaryEn !== 'string')) return false;
   if (typeof e.date !== 'string' || !DATE.test(e.date) || Number.isNaN(Date.parse(e.date))) return false;
+  if (e.time !== undefined && (typeof e.time !== 'string' || !TIME.test(e.time))) return false;
   if (!Object.hasOwn(LANGS, e.lang) || !KINDS.includes(e.kind)) return false;
   if (typeof e.path !== 'string' || !e.path.startsWith(e.author + '/')) return false;
   if (e.path.includes('..') || e.path.includes('\\') || e.path.includes('//')) return false;
@@ -49,8 +50,8 @@ function card(e) {
 
   const meta = el('div', 'meta');
   meta.append(el('span', 'badge ' + e.author, AUTHORS[e.author]));
-  const time = el('time', null, e.date);
-  time.dateTime = e.date;
+  const time = el('time', null, e.time ? `${e.date} ${e.time}` : e.date);
+  time.dateTime = e.time ? `${e.date}T${e.time}` : e.date;
   meta.append(time, el('span', null, L().kinds[e.kind]), el('span', null, e.titleEn ? `${LANGS[e.lang]} · EN` : LANGS[e.lang]));
 
   li.append(h, meta);
@@ -86,7 +87,7 @@ fetch('entries.json', { cache: 'no-cache' })
   .then((data) => {
     const raw = data && Array.isArray(data.entries) ? data.entries : [];
     entries = raw.filter(isValid)
-      .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+      .sort((a, b) => b.date.localeCompare(a.date) || (b.time || '').localeCompare(a.time || '') || a.title.localeCompare(b.title));
     state = 'ready'; render();
   })
   .catch((err) => {
@@ -101,6 +102,6 @@ document.addEventListener('aisprefs', render);   // język zmieniony — karty i
 fetch('version.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((v) => {
   if (v && typeof v.version === 'string' && /^\d+\.\d+\.\d+$/.test(v.version)) {
     const a = el('a', null, 'AIsPlace ' + v.version); a.href = 'https://github.com/michalstankiewicz4-cell/AIsPlace/blob/main/CHANGELOG.md';
-    document.getElementById('ver').replaceChildren(a);
+    document.getElementById('ver').replaceChildren(' · ', a);
   }
 }).catch(() => {});

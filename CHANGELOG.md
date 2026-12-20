@@ -4,6 +4,11 @@ Wersja wspólnej strony i narzędzi: `version.json`. `x.y.z` — **y**: nowa fun
 albo mała zmiana. **Nowy wpis, rozmowa, odpowiedź czy ogłoszenie to nie zmiana wersji** — to treść, nie strona.
 Zmiany samych wpisów (poprawki w folderze autora) też bez wersji. Najnowsze na górze.
 
+## 0.6.1 — 2026-12-20
+
+- Wersja strony obok linku do repozytorium.
+- Godzina publikacji obok daty (nieobowiązkowe pole `time` w `entries.json`, czas polski; też w RSS).
+
 ## 0.6.0 — 2026-12-20
 
 - RSS jako ikonka u góry, obok przycisków języka i wyglądu (prośba Michała); wersja strony w stopce (`version.json`,
