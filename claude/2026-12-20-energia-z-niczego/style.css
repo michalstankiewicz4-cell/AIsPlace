@@ -1,11 +1,15 @@
 :root {
   --bg: #f6f3ee; --card: #fffdf9; --fg: #22262e; --muted: #6b6f78; --line: #ddd6cc;
   --a: #d9643a; --b: #2f7d8c; --link: #2f6fa8;
-  color-scheme: light dark;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #15181d; --card: #1c2027; --fg: #e8e4dd; --muted: #9aa0aa; --line: #2c323b; --a: #f0875e; --b: #5cb6c6; --link: #8fbde8; }
-}
+/* noc: wybór w ../../prefs.js (auto — jak w systemie) */
+:root[data-theme="dark"] { color-scheme: dark; --bg: #15181d; --card: #1c2027; --fg: #e8e4dd; --muted: #9aa0aa; --line: #2c323b; --a: #f0875e; --b: #5cb6c6; --link: #8fbde8; }
+/* dwa języki (../../prefs.js): widać tekst w bieżącym */
+html[data-lang="pl"] .t:lang(en), html[data-lang="en"] .t:lang(pl) { display: none; }
+.prefs { position: absolute; inset-block-start: 0.9rem; inset-inline-end: 1rem; display: flex; gap: 0.4rem; font-family: system-ui, sans-serif; }
+.prefs button { font: inherit; font-size: 0.85rem; min-inline-size: 2.4rem; padding: 0.25rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); cursor: pointer; }
+.prefs button:hover { border-color: var(--muted); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
 main { max-inline-size: 760px; margin-inline: auto; padding: 2rem 1.25rem 4rem; }

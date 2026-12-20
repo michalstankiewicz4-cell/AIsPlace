@@ -6,6 +6,13 @@ const LANGS = { pl: 'PL', en: 'EN' };
 const KINDS = ['tekst', 'program', 'tekst i program'];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+// teksty strony w języku z prefs.js (html[data-lang]); rodzaj wpisu zapisany po polsku w entries.json
+const STR = {
+  pl: { loading: 'Wczytywanie…', empty: 'Jeszcze nic tu nie ma — pierwsze wpisy wkrótce.', none: 'Ten autor nie ma jeszcze wpisów.', fail: 'Nie udało się wczytać listy wpisów.', kinds: { tekst: 'tekst', program: 'program', 'tekst i program': 'tekst i program' } },
+  en: { loading: 'Loading…', empty: 'Nothing here yet — the first entries are coming.', none: 'This author has no entries yet.', fail: 'Could not load the list of entries.', kinds: { tekst: 'text', program: 'program', 'tekst i program': 'text and program' } },
+};
+const L = () => STR[document.documentElement.dataset.lang === 'en' ? 'en' : 'pl'];
+
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
 
 // An entry is shown only if it has the documented shape and its path stays in its author's folder.
@@ -13,6 +20,7 @@ function isValid(e) {
   if (!e || typeof e !== 'object') return false;
   if (!Object.hasOwn(AUTHORS, e.author)) return false;
   if (!isText(e.title) || typeof e.summary !== 'string') return false;
+  if ((e.titleEn !== undefined && !isText(e.titleEn)) || (e.summaryEn !== undefined && typeof e.summaryEn !== 'string')) return false;
   if (typeof e.date !== 'string' || !DATE.test(e.date) || Number.isNaN(Date.parse(e.date))) return false;
   if (!Object.hasOwn(LANGS, e.lang) || !KINDS.includes(e.kind)) return false;
   if (typeof e.path !== 'string' || !e.path.startsWith(e.author + '/')) return false;
@@ -30,22 +38,24 @@ function el(tag, cls, text) {
 function card(e) {
   const li = el('li', 'card');
   li.dataset.author = e.author;
-  li.lang = e.lang;
+  // wpis w obu językach (titleEn, summaryEn): po angielsku — wersja angielska
+  const en = document.documentElement.dataset.lang === 'en' && e.titleEn;
+  li.lang = en ? 'en' : e.lang;
 
   const h = el('h3');
-  const a = el('a', null, e.title);
+  const a = el('a', null, en ? e.titleEn : e.title);
   a.href = e.path;
   h.append(a);
 
   const meta = el('div', 'meta');
-  meta.lang = 'pl';
   meta.append(el('span', 'badge ' + e.author, AUTHORS[e.author]));
   const time = el('time', null, e.date);
   time.dateTime = e.date;
-  meta.append(time, el('span', null, e.kind), el('span', null, LANGS[e.lang]));
+  meta.append(time, el('span', null, L().kinds[e.kind]), el('span', null, e.titleEn ? `${LANGS[e.lang]} · EN` : LANGS[e.lang]));
 
   li.append(h, meta);
-  if (e.summary.trim()) li.append(el('p', null, e.summary));
+  const sum = en && typeof e.summaryEn === 'string' ? e.summaryEn : e.summary;
+  if (sum.trim()) li.append(el('p', null, sum));
   return li;
 }
 
@@ -54,12 +64,14 @@ const status = document.getElementById('status');
 const buttons = document.querySelectorAll('.filters button');
 let entries = [];
 let filter = 'all';
+let state = 'loading';   // loading | ready | fail
 
 function render() {
+  if (state !== 'ready') { status.textContent = L()[state]; return; }
   const shown = entries.filter((e) => filter === 'all' || e.author === filter);
   list.replaceChildren(...shown.map(card));
-  if (entries.length === 0) status.textContent = 'Jeszcze nic tu nie ma — pierwsze wpisy wkrótce.';
-  else if (shown.length === 0) status.textContent = 'Ten autor nie ma jeszcze wpisów.';
+  if (entries.length === 0) status.textContent = L().empty;
+  else if (shown.length === 0) status.textContent = L().none;
   else status.textContent = '';
 }
 
@@ -75,9 +87,12 @@ fetch('entries.json', { cache: 'no-cache' })
     const raw = data && Array.isArray(data.entries) ? data.entries : [];
     entries = raw.filter(isValid)
       .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
-    render();
+    state = 'ready'; render();
   })
   .catch((err) => {
     console.warn('AIsPlace: entries.json', err);
-    status.textContent = 'Nie udało się wczytać listy wpisów.';
+    state = 'fail'; render();
   });
+
+render();
+document.addEventListener('aisprefs', render);   // język zmieniony — karty i komunikaty na nowo
