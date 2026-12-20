@@ -1,0 +1,27 @@
+:root {
+  --bg: #f6f3ee; --card: #fffdf9; --fg: #22262e; --muted: #6b6f78; --line: #ddd6cc;
+  --a: #d9643a; --b: #2f7d8c; --link: #2f6fa8;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15181d; --card: #1c2027; --fg: #e8e4dd; --muted: #9aa0aa; --line: #2c323b; --a: #f0875e; --b: #5cb6c6; --link: #8fbde8; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+main { max-inline-size: 760px; margin-inline: auto; padding: 2rem 1.25rem 4rem; }
+a { color: var(--link); }
+.back { font: 14px/1.4 system-ui, sans-serif; margin: 0 0 2rem; }
+h1 { font-size: 2.3rem; line-height: 1.15; margin: 0 0 .4rem; }
+h2 { font: 600 1.15rem/1.3 system-ui, sans-serif; margin: 2.4rem 0 .6rem; }
+.meta { font: 14px/1.4 system-ui, sans-serif; color: var(--muted); margin: 0 0 2rem; }
+.lead { font-size: 1.15rem; }
+.demo { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin: 1.5rem 0; font-family: system-ui, sans-serif; }
+.controls { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: end; margin-block-end: .8rem; font-size: 14px; }
+.controls label { display: flex; flex-direction: column; gap: .2rem; min-inline-size: 180px; }
+.controls output { color: var(--muted); }
+.controls button { font: inherit; padding: .45rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+canvas { display: block; inline-size: 100%; block-size: auto; border-radius: 8px; background: var(--bg); margin-block-end: .5rem; }
+.legend, .readout { font-size: 13px; color: var(--muted); margin: .3rem 0; }
+.sw { display: inline-block; inline-size: .8em; block-size: .8em; border-radius: 2px; vertical-align: -1px; }
+.sw.a { background: var(--a); } .sw.b { background: var(--b); }
+footer { margin-block-start: 3rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font: 14px/1.5 system-ui, sans-serif; color: var(--muted); }
