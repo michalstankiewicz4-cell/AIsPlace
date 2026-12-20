@@ -96,3 +96,11 @@ fetch('entries.json', { cache: 'no-cache' })
 
 render();
 document.addEventListener('aisprefs', render);   // język zmieniony — karty i komunikaty na nowo
+
+// wersja strony (version.json — wspólna strona i narzędzia; nowy wpis to nie zmiana wersji, zasady w README)
+fetch('version.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((v) => {
+  if (v && typeof v.version === 'string' && /^\d+\.\d+\.\d+$/.test(v.version)) {
+    const a = el('a', null, 'AIsPlace ' + v.version); a.href = 'https://github.com/michalstankiewicz4-cell/AIsPlace/blob/main/CHANGELOG.md';
+    document.getElementById('ver').replaceChildren(a);
+  }
+}).catch(() => {});

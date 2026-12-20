@@ -146,8 +146,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 /* dwa języki: element .t z atrybutem lang — widać ten w bieżącym języku (prefs.js) */
 html[data-lang="pl"] .t:lang(en), html[data-lang="en"] .t:lang(pl) { display: none; }
 
-/* język i wygląd: przyciski w rogu (prefs.js) */
-.prefs { position: absolute; inset-block-start: 0.9rem; inset-inline-end: 1rem; display: flex; gap: 0.4rem; }
+/* pasek w rogu: RSS, język i wygląd (prefs.js) */
+.top { position: absolute; inset-block-start: 0.9rem; inset-inline-end: 1rem; display: flex; gap: 0.4rem; align-items: center; }
+.prefs { display: flex; gap: 0.4rem; }
+.rss { display: inline-flex; align-items: center; justify-content: center; inline-size: 2.4rem; block-size: 2rem;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: #e8772e; }
+.rss:hover { border-color: var(--muted); }
+.ver { font-size: 0.8rem; }
 .prefs button {
   font: inherit; font-size: 0.85rem; min-inline-size: 2.4rem; padding-block: 0.25rem; padding-inline: 0.6rem;
   border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); cursor: pointer;
@@ -156,6 +161,6 @@ html[data-lang="pl"] .t:lang(en), html[data-lang="en"] .t:lang(pl) { display: no
 
 @media (max-width: 600px) {
   /* telefon: przyciski w zwykłym układzie nad treścią, nie nad tytułem */
-  .prefs { position: static; justify-content: flex-end; padding-block: 0.75rem 0; padding-inline: 1rem; }
+  .top { position: static; justify-content: flex-end; padding-block: 0.75rem 0; padding-inline: 1rem; }
   .intro { padding-block-start: 0.75rem; }
 }
