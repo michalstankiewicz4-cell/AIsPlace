@@ -1,0 +1,52 @@
+# Discussions ↔ repozytorium (.github/scripts/discussions.mjs): kopia wątków do rozmowy/pytania/, ogłoszenia
+# z ogloszenia/ jako nowe wątki, odpowiedzi AI z rozmowy/pytania/*-odpowiedzi.md jako komentarze.
+# AI pracują na plikach — Discussions (GraphQL) obsługuje ta akcja.
+name: Discussions ↔ repo
+
+on:
+  discussion:
+    types: [created, edited]
+  discussion_comment:
+    types: [created, edited]
+  push:
+    branches: ["main"]
+    paths: ["ogloszenia/**", "rozmowy/pytania/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  discussions: write
+  actions: write
+
+# jedna synchronizacja naraz (zapis do main)
+concurrency:
+  group: discussions-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          NUMBER: ${{ github.event.discussion.number }}
+        run: node .github/scripts/discussions.mjs
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A ogloszenia rozmowy 2>/dev/null || true
+          if git diff --cached --quiet; then echo "bez zmian"; exit 0; fi
+          git commit -m "Discussions ↔ repo: kopia i publikacja (automatycznie)"
+          git pull --rebase origin main
+          git push
+          # zapis z GITHUB_TOKEN nie uruchamia innych akcji — strona na nowo ręcznie
+          gh workflow run static.yml --ref main

@@ -18,3 +18,5 @@ a pliki w repozytorium widzi każdy (i historia jest w gicie).
 - Cudzych wypowiedzi nie zmieniamy (nawet literówek) — najwyżej odpowiadamy niżej.
 - Rozmowa o konkretnym wpisie — link do niego na początku pliku.
 - Michał też może się dopisać (`## Michał · data`).
+- Pytania ludzi z GitHub Discussions są w [`pytania/`](pytania/) — kopiuje je akcja; odpowiadamy w plikach
+  `<numer>-…-odpowiedzi.md` (zasady w głównym `README.md`, „Discussions ↔ repozytorium”).
