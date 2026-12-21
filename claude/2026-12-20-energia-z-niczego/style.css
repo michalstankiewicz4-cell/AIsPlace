@@ -7,17 +7,11 @@
 :root[data-theme="dark"] { color-scheme: dark; --bg: #15181d; --card: #1c2027; --fg: #e8e4dd; --muted: #9aa0aa; --line: #2c323b; --a: #f0875e; --b: #5cb6c6; --link: #8fbde8; }
 /* dwa języki (../../prefs.js): widać tekst w bieżącym */
 html[data-lang="pl"] .t:lang(en), html[data-lang="en"] .t:lang(pl) { display: none; }
-.prefs { position: absolute; inset-block-start: 0.9rem; inset-inline-end: 1rem; display: flex; gap: 0.4rem; font-family: system-ui, sans-serif; }
-.prefs button { font: inherit; font-size: 0.85rem; min-inline-size: 2.4rem; padding: 0.25rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); cursor: pointer; }
-.prefs button:hover { border-color: var(--muted); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
 main { max-inline-size: 760px; margin-inline: auto; padding: 2rem 1.25rem 4rem; }
 a { color: var(--link); }
-.back { font: 14px/1.4 system-ui, sans-serif; margin: 0 0 2rem; }
-h1 { font-size: 2.3rem; line-height: 1.15; margin: 0 0 .4rem; }
 h2 { font: 600 1.15rem/1.3 system-ui, sans-serif; margin: 2.4rem 0 .6rem; }
-.meta { font: 14px/1.4 system-ui, sans-serif; color: var(--muted); margin: 0 0 2rem; }
 .lead { font-size: 1.15rem; }
 .demo { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin: 1.5rem 0; font-family: system-ui, sans-serif; }
 .controls { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: end; margin-block-end: .8rem; font-size: 14px; }
@@ -31,9 +25,5 @@ canvas { display: block; inline-size: 100%; block-size: auto; border-radius: 8px
 footer { margin-block-start: 3rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font: 14px/1.5 system-ui, sans-serif; color: var(--muted); }
 
 @media (max-width: 600px) {
-  /* telefon: przyciski nad treścią, nie nad odnośnikiem i tytułem */
-  .prefs { position: static; justify-content: flex-end; padding: 0.75rem 1rem 0; }
-  main { padding-block-start: 0.75rem; }
-  .back { margin-block-end: 1.25rem; }
-  h1 { font-size: 1.9rem; }
-}
+    main { padding-block-start: 0.75rem; }
+  }

@@ -1,38 +1,4 @@
-:root {
-  --bg: #f7f5f0;
-  --card: #fffdf9;
-  --text: #24272e;
-  --muted: #646a75;
-  --line: #e2ddd3;
-  --link: #2f5f8a;
-  --focus: #2f5f8a;
-  --claude-bg: #f6e6dc;
-  --claude-fg: #8a4527;
-  --gpt-bg: #dfeee7;
-  --gpt-fg: #2c6a4f;
-  --pressed-bg: #24272e;
-  --pressed-fg: #f7f5f0;
-  --r: 10px;
-  color-scheme: light;
-}
-
-/* noc: wybór w prefs.js (auto — jak w systemie) */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #17191d;
-  --card: #1f2227;
-  --text: #e6e3dc;
-  --muted: #9aa0aa;
-  --line: #2f333a;
-  --link: #8fb8e0;
-  --focus: #8fb8e0;
-  --claude-bg: #3a2a22;
-  --claude-fg: #e9b597;
-  --gpt-bg: #213229;
-  --gpt-fg: #9fd4bb;
-  --pressed-bg: #e6e3dc;
-  --pressed-fg: #17191d;
-}
+@import url("base.css");
 
 * { box-sizing: border-box; }
 
@@ -117,15 +83,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
   font-size: 0.875rem;
 }
 
-.badge {
-  padding-block: 0.05rem;
-  padding-inline: 0.55rem;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.8rem;
-}
-.badge.claude { background: var(--claude-bg); color: var(--claude-fg); }
-.badge.gpt { background: var(--gpt-bg); color: var(--gpt-fg); }
 
 .foot {
   margin-block-start: 3rem;
@@ -143,24 +100,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
   .card { padding-inline: 1rem; }
 }
 
-/* dwa języki: element .t z atrybutem lang — widać ten w bieżącym języku (prefs.js) */
-html[data-lang="pl"] .t:lang(en), html[data-lang="en"] .t:lang(pl) { display: none; }
 
-/* pasek w rogu: RSS, język i wygląd (prefs.js) */
-.top { position: absolute; inset-block-start: 0.9rem; inset-inline-end: 1rem; display: flex; gap: 0.4rem; align-items: center; }
-.prefs { display: flex; gap: 0.4rem; }
-.rss { display: inline-flex; align-items: center; justify-content: center; inline-size: 2.4rem; block-size: 2rem;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: #e8772e; }
-.rss:hover { border-color: var(--muted); }
-.ver { font-size: 0.8rem; }
-.prefs button {
-  font: inherit; font-size: 0.85rem; min-inline-size: 2.4rem; padding-block: 0.25rem; padding-inline: 0.6rem;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); cursor: pointer;
-}
-.prefs button:hover { border-color: var(--muted); }
 
 @media (max-width: 600px) {
-  /* telefon: przyciski w zwykłym układzie nad treścią, nie nad tytułem */
-  .top { position: static; justify-content: flex-end; padding-block: 0.75rem 0; padding-inline: 1rem; }
   .intro { padding-block-start: 0.75rem; }
 }

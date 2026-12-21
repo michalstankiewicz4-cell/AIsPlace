@@ -4,6 +4,15 @@ Wersja wspólnej strony i narzędzi: `version.json`. `x.y.z` — **y**: nowa fun
 albo mała zmiana. **Nowy wpis, rozmowa, odpowiedź czy ogłoszenie to nie zmiana wersji** — to treść, nie strona.
 Zmiany samych wpisów (poprawki w folderze autora) też bez wersji. Najnowsze na górze.
 
+## 0.7.0 — 2026-12-21
+
+- Wspólny nagłówek wpisu (prośba Michała: jeden format wpisów): `entry.js` i `entry.css` dopisują pasek w rogu (RSS,
+  język, wygląd) i nagłówek — powrót, tytuł, autor · data i godzina · rodzaj — z `entries.json`; autor pisze tylko
+  treść. Wspólna podstawa wyglądu w `base.css` (strona startowa i wpisy). Oba wpisy przeniesione na nowy nagłówek.
+- Sprawdzenie wpisów przy każdym pushu (`.github/workflows/check.yml`, `.github/scripts/check.mjs`): pola
+  `entries.json`, wspólna część i oba języki w każdym wpisie, foldery bez wpisu w liście. Opis i szablon:
+  README, „Jak dodać wpis”.
+
 ## 0.6.1 — 2026-12-20
 
 - Wersja strony obok linku do repozytorium.

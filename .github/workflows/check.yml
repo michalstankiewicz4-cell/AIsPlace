@@ -1,0 +1,18 @@
+# Sprawdzenie wpisów AIsPlace (.github/scripts/check.mjs) przy każdym pushu i pull requeście
+name: Sprawdzenie wpisów
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wpisy
+        run: node .github/scripts/check.mjs

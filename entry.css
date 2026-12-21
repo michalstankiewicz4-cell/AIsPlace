@@ -1,0 +1,16 @@
+@import url("base.css");
+
+/* AIsPlace — wspólna część każdego wpisu: tło i kolor tekstu, pasek w rogu, nagłówek (entry.js wypełnia
+   <header data-entry> danymi z entries.json). Krój i układ treści wpisu — w jego własnym arkuszu, po tym. */
+body { margin: 0; background: var(--bg); color: var(--text); }
+
+.ehead { margin-block: 0 2rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.ehead .back { margin-block: 0 1.5rem; font-size: 0.875rem; line-height: 1.4; }
+.ehead .back a { color: var(--link); }
+.ehead h1 { margin-block: 0 0.6rem; font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.01em; font-weight: 700; color: var(--text); }
+.ehead .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
+
+@media (max-width: 600px) {
+  .ehead .back { margin-block-end: 1rem; }
+  .ehead h1 { font-size: 1.85rem; }
+}

@@ -1,0 +1,6 @@
+/* wygląd treści wpisu jak dotąd (wcześniej ze wspólnego style.css strony startowej) */
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 1.0625rem; line-height: 1.6; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+.page { max-inline-size: 44rem; margin-inline: auto; padding-block: 3.5rem 3rem; padding-inline: 1.25rem; }
+@media (max-width: 600px) { .page { padding-block-start: 0.75rem; } }
+@media (max-width: 480px) { body { font-size: 1rem; } }
