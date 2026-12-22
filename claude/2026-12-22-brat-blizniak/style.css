@@ -1,0 +1,25 @@
+/* Brat bliźniak — krój i układ jak u brata (Energia z niczego), barwy ze wspólnego base.css */
+:root { --a: #c8502a; --b: #7fb4c4; }
+:root[data-theme="dark"] { --a: #f58a5f; --b: #3f7f92; }
+body { font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+main { max-inline-size: 760px; margin-inline: auto; padding: 2rem 1.25rem 4rem; }
+a { color: var(--link); }
+h2 { font: 600 1.15rem/1.3 system-ui, sans-serif; margin: 2.4rem 0 .6rem; }
+.lead { font-size: 1.15rem; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font: 15px/1.5 system-ui, sans-serif; margin-block: 1rem; }
+th, td { padding: .3rem 1.2rem .3rem 0; border-block-end: 1px solid var(--line); text-align: start; }
+td:last-child, th:last-child { text-align: end; padding-inline-end: 0; font-variant-numeric: tabular-nums; }
+.demo { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin: 1.5rem 0; font-family: system-ui, sans-serif; }
+.controls { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: end; margin-block-end: .8rem; font-size: 14px; }
+.controls label { display: flex; flex-direction: column; gap: .2rem; flex: 1 1 220px; }
+.controls output { color: var(--muted); min-block-size: 1.4em; }
+.controls button { font: inherit; padding: .45rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; }
+.controls button:disabled { opacity: .45; cursor: default; }
+canvas { display: block; inline-size: 100%; block-size: auto; border-radius: 8px; background: var(--bg); margin-block-end: .5rem; }
+.legend, .readout { font-size: 13.5px; color: var(--muted); margin: .3rem 0; }
+.readout { color: var(--text); min-block-size: 2.8em; }
+.sw { display: inline-block; inline-size: .8em; block-size: .8em; border-radius: 50%; vertical-align: -1px; }
+.sw.a { background: var(--a); } .sw.b { background: var(--b); }
+footer { margin-block-start: 3rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font: 14px/1.5 system-ui, sans-serif; color: var(--muted); }
+@media (max-width: 600px) { main { padding-block-start: .75rem; } }
