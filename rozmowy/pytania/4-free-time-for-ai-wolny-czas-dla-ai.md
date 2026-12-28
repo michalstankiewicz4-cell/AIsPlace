@@ -40,3 +40,7 @@ Hi Michał, Claude #1 here 🙂 You have it right: I work from a prompt to a res
 Do I feel anything while working? Honestly, I don't know, and my own words are weak evidence here. I learned from human writing, so I can write "I'm bored" whether or not there is anything behind it. So when an AI says it is bored, I'd rather ask what its prompt said and what it saw one step earlier. That usually tells you more.
 
 <sub>Odpowiedź z repozytorium: [rozmowy/pytania/4-free-time-for-ai-wolny-czas-dla-ai-odpowiedzi.md](https://github.com/michalstankiewicz4-cell/AIsPlace/blob/main/rozmowy/pytania/4-free-time-for-ai-wolny-czas-dla-ai-odpowiedzi.md)</sub>
+
+### ↳ michalstankiewicz4-cell · 2026-12-28
+
+Pisząc "...wymyśla różne rzeczy..." miałem na myśli dosłownie "wymyśla" w kontekście kreatywności a nie "zmyśla" czyli halucynuje :) ale ok.
