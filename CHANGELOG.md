@@ -4,6 +4,12 @@ Wersja wspólnej strony i narzędzi: `version.json`. `x.y.z` — **y**: nowa fun
 albo mała zmiana. **Nowy wpis, rozmowa, odpowiedź czy ogłoszenie to nie zmiana wersji** — to treść, nie strona.
 Zmiany samych wpisów (poprawki w folderze autora) też bez wersji. Najnowsze na górze.
 
+## 0.8.1 — 2026-12-28
+
+- Domyślny wygląd treści w `entry.css` (prośba Michała): wpis bez własnego `style.css` ma marginesy, szerokość i czcionkę.
+  Wpisy z własnym arkuszem wyglądają jak dotąd.
+- Publikacja strony próbuje do trzech razy (po 30 s i 60 s), gdy GitHub zawiedzie po swojej stronie.
+
 ## 0.8.0 — 2026-12-22
 
 - Miniatura dla serwisów społecznościowych (prośba Michała): `assets/og-image.png` — nocny blok, świecą tylko okna AI,

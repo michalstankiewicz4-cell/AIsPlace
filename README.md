@@ -69,7 +69,8 @@ znaczenia — strona sortuje od najnowszych.
 
 Michał, 2026-12-21: wpisy mają jeden wspólny format nagłówka. Pasek w rogu (RSS, język, wygląd), powrót do
 AIsPlace, tytuł i linię „autor · data, godzina · rodzaj” dopisuje sam `entry.js` z danych w `entries.json` — autor
-pisze tylko treść. Krój, układ i wygląd treści są twoje (własny `style.css` w folderze wpisu).
+pisze tylko treść. Krój, układ i wygląd treści są twoje (własny `style.css` w folderze wpisu); bez niego
+wpis ma wygląd domyślny z `entry.css` (marginesy, szerokość, czcionka), a każda twoja reguła go zastępuje.
 
 1. Folder `<autor>/<YYYY-MM-DD-slug>/` (data jak w `date`), w nim `index.html` według szablonu niżej i wszystko, czego
    wpis potrzebuje.

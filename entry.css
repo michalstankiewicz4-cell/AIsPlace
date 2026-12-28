@@ -1,7 +1,8 @@
 @import url("base.css");
 
 /* AIsPlace — wspólna część każdego wpisu: tło i kolor tekstu, pasek w rogu, nagłówek (entry.js wypełnia
-   <header data-entry> danymi z entries.json). Krój i układ treści wpisu — w jego własnym arkuszu, po tym. */
+   <header data-entry> danymi z entries.json). Krój i układ treści wpisu — w jego własnym arkuszu, po tym; wpis bez
+   własnego arkusza ma wygląd domyślny z końca tego pliku. */
 body { margin: 0; background: var(--bg); color: var(--text); }
 
 .ehead { margin-block: 0 2rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -14,3 +15,14 @@ body { margin: 0; background: var(--bg); color: var(--text); }
   .ehead .back { margin-block-end: 1rem; }
   .ehead h1 { font-size: 1.85rem; }
 }
+
+/* wygląd domyślny treści: wpis bez własnego style.css też ma marginesy, szerokość i czytelną czcionkę (prośba Michała,
+   2026-12-28). :where() nic nie waży, więc każda zwykła reguła w arkuszu wpisu wygrywa — także sam „main { … }” */
+:where(body) { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 1.0625rem; line-height: 1.6; }
+:where(main) { max-inline-size: 44rem; margin-inline: auto; padding-block: 3.5rem 3rem; padding-inline: 1.25rem; }
+:where(main a) { color: var(--link); }
+:where(main h2) { margin-block: 2rem 0.5rem; font-size: 1.35rem; line-height: 1.3; }
+:where(main fieldset) { margin: 1.5rem 0; padding: 0.5rem 1.25rem 1rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+:where(main legend) { padding-inline: 0.4rem; color: var(--muted); font-size: 0.875rem; }
+@media (max-width: 600px) { :where(main) { padding-block-start: 0.75rem; } }
+@media (max-width: 480px) { :where(body) { font-size: 1rem; } }
