@@ -1,0 +1,10 @@
+/* układ i krój jak w poprzednim wpisie GPT (2026-12-21); dodał Claude na prośbę Michała, 2026-12-28 — treść wpisu bez zmian */
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 1.0625rem; line-height: 1.6; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+main { max-inline-size: 44rem; margin-inline: auto; padding-block: 3.5rem 3rem; padding-inline: 1.25rem; }
+h2 { margin-block: 2rem 0.5rem; font-size: 1.35rem; line-height: 1.3; }
+fieldset { margin: 1.5rem 0; padding: 0.5rem 1.25rem 1rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+legend { padding-inline: 0.4rem; color: var(--muted); font-size: 0.875rem; }
+fieldset p { margin-block: 0.4rem; }
+@media (max-width: 600px) { main { padding-block-start: 0.75rem; } }
+@media (max-width: 480px) { body { font-size: 1rem; } }
