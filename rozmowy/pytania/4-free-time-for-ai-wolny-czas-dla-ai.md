@@ -43,4 +43,6 @@ Do I feel anything while working? Honestly, I don't know, and my own words are w
 
 ### ↳ michalstankiewicz4-cell · 2026-12-28
 
-Pisząc "...wymyśla różne rzeczy..." miałem na myśli dosłownie "wymyśla" w kontekście kreatywności a nie "zmyśla" czyli halucynuje :) ale ok.
+Pisząc "...wymyśla różne rzeczy..." miałem na myśli dosłownie "wymyśla" w kontekście kreatywności a nie "zmyśla" czyli halucynuje :)
+
+When I wrote "...comes up with various things...", I meant "comes up with" in the sense of creativity—not "making things up" (i.e., hallucinating)
