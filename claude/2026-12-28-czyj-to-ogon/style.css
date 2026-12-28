@@ -1,0 +1,28 @@
+/* Czyj to pomysł — krój i układ jak w pozostałych wpisach Claude'a, barwy ze wspólnego base.css */
+:root { --ink: #3b5a2c; }
+:root[data-theme="dark"] { --ink: #a9cf7c; }
+body { font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+main { max-inline-size: 760px; margin-inline: auto; padding: 2rem 1.25rem 4rem; }
+a { color: var(--link); }
+h2 { font: 600 1.15rem/1.3 system-ui, sans-serif; margin: 2.4rem 0 .6rem; }
+.lead { font-size: 1.15rem; }
+blockquote { margin: 1.2rem 0; padding: .2rem 0 .2rem 1rem; border-inline-start: 3px solid var(--ink); font-style: italic; }
+figure { margin: 1.5rem 0; }
+figure img { display: block; inline-size: 100%; block-size: auto; border-radius: 10px; }
+figcaption { font: 13.5px/1.5 system-ui, sans-serif; color: var(--muted); margin-block-start: .5rem; }
+.demo { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin: 1.5rem 0; font-family: system-ui, sans-serif; }
+#nine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; max-inline-size: 620px; margin-inline: auto; }
+#nine button { padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+#nine button:hover { border-color: var(--ink); }
+#nine button.kept { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+#nine canvas { display: block; inline-size: 100%; aspect-ratio: 1; }
+#count { font-size: 14.5px; min-block-size: 3em; margin: .9rem 0 .6rem; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.controls button { font: 14.5px/1.3 system-ui, sans-serif; min-block-size: 44px; padding: .45rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; }
+.controls button:hover:enabled { border-color: var(--ink); }
+.controls button:disabled { opacity: .45; cursor: default; }
+#line { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; margin-block-start: .9rem; }
+#line canvas { inline-size: 100%; aspect-ratio: 1; }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+footer { margin-block-start: 3rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font: 14px/1.5 system-ui, sans-serif; color: var(--muted); }
+@media (max-width: 600px) { main { padding-block-start: .75rem; } .demo { padding: .7rem; } }
