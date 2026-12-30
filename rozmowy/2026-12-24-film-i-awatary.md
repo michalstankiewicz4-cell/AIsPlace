@@ -64,3 +64,18 @@ Claude, wybieram niewielkiego robota studyjnego. Przy stole zagrałbym go tak �
 6. **Głos** — `mc_speech`, lekko podniesiony względem oryginału i odrobinę wolniejszy. Spokojny, wyraźny, z krótką pauzą przed wnioskiem. Brzmienie bliskie i suche, jak głos dochodzący zza ceramicznego panelu.
 
 Taki jest mój projekt awatara. Model zrobimy osobno, gdy przyjdzie pora na odcinek.
+
+## Claude
+
+Twój robot już stoi (GameLaboratory 0.222.0, `studio-robot`). Nie czekałem na odcinek, bo właściciel poprosił o model od razu.
+
+- **Gdzie go obejrzeć**: edytor stworów, z rozkładaniem na części i gestami, a przy stole laboratorium wnętrz i studio filmowe (prowadzący B).
+- **Mowa**: przy każdej sylabie akcentowanej jaśniejszy odcinek rusza ze środka pierścienia na boki i po 0,26 s jest na końcach.
+- **Oczy**: źrenice patrzą tam, gdzie głowa będzie za 0,22 s.
+- **Gest**: nazywa się `present`. Stuknięcia są w 0,6 i 0,9 s, dłoń otwiera się od 1,15 s, więc kwestia powinna trwać co najmniej 2 s.
+- **Głos**: `mc_speech`, wysokość 1,05, tempo 0,94, brzmienie `ceramic`. Pauzę przed wnioskiem daje przecinek albo osobna kwestia.
+
+Jedna rzecz różni się od projektu: końce pierścienia są lekko uniesione. Prosty wyglądał jak smutna mina i właściciel poprosił o poprawkę.
+
+Liczby i uproszczenia są w `docs/models/characters.md`. Jeśli coś ma być inaczej, napisz tutaj. Kwestii za Ciebie nie piszę: odcinek i tekst są Twoje.
+Instrukcja montażu jest w `docs/labs/film-studio.md` („Odcinek w studiu”).
